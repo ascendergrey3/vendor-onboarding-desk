@@ -285,7 +285,7 @@
     $('#runTitle').textContent = raw.legal_name || raw.trading_name || 'Unnamed vendor';
     $('#runMeta').textContent = `${id}${parentId ? ` · resubmission of ${parentId}` : ''} · running`;
     $('#runTime').textContent = '';
-    if (window.matchMedia('(max-width: 980px)').matches) $('.runmain').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (window.matchMedia('(max-width: 780px)').matches) $('.runmain').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     const t0 = performance.now();
     let rec;
     try {
@@ -506,6 +506,13 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('on')) closeDrawer(); });
   window.addEventListener('hashchange', route);
+  // Clicking "Live run" while already on it jumps to the pipeline instead of doing nothing.
+  document.querySelector('nav a[data-v=run]').addEventListener('click', e => {
+    if ($('#v-run').classList.contains('on')) {
+      e.preventDefault();
+      $('.runmain').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
 
   renderScenarios();
   setMode('form');
