@@ -1,4 +1,4 @@
-/* Vendor Onboarding Desk: UI. The rules live in engine.js (window.VOD). */
+/* Vendor Desk: UI. The rules live in engine.js (window.VOD). */
 {
   const V = window.VOD;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -192,7 +192,7 @@
   }
   function idleLine() {
     $('#line').innerHTML = V.STAGES.map((_, i) => rowHTML(i, { state: 'wait' })).join('');
-    $('#cardBox').innerHTML = `<div class="empty">Run the submission to watch each stage execute. The decision, the reasons and the drafted vendor message appear here.</div>`;
+    $('#cardBox').innerHTML = `<div class="empty">Click <b>Run onboarding</b> to watch each stage execute (shortcut: Ctrl or Cmd + Enter). The decision, the reasons and the drafted vendor message appear here.</div>`;
     $('#runMeta').textContent = 'Not run yet';
     $('#runTime').textContent = '';
     $('#runTitle').textContent = state.draft.legal_name || state.draft.trading_name || 'Unnamed vendor';
@@ -303,7 +303,7 @@
     if (parentId) { state.parentId = null; hideBanner(); }
     state.busy = false; setBusy(false);
   }
-  function setBusy(b) { $('#runBtn').disabled = b; $('#runAll').disabled = b; $('#runBtn').textContent = b ? 'Running…' : 'Run onboarding'; }
+  function setBusy(b) { for (const x of [$('#runBtn'), $('#runBtn2')]) { x.disabled = b; x.textContent = b ? 'Running…' : 'Run onboarding'; } $('#runAll').disabled = b; }
 
   /* ---------------- email extraction ---------------- */
   async function extract() {
@@ -469,6 +469,8 @@
   $('#form').addEventListener('submit', e => { e.preventDefault(); runLive(); });
   $('#json').addEventListener('input', () => { $('#jsonErr').hidden = true; });
   $('#runBtn').addEventListener('click', runLive);
+  $('#runBtn2').addEventListener('click', runLive);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && $('#v-run').classList.contains('on')) { e.preventDefault(); runLive(); } });
   $('#resetBtn').addEventListener('click', () => { if (state.busy) return; const s = SAMPLES.find(x => x.key === state.scenario) || SAMPLES[0]; loadSample(s.key); });
   $('#blankBtn').addEventListener('click', () => { if (state.busy) return; state.scenario = 'blank'; state.draft = normDraft(V.emptySubmission()); state.dirty = true; state.parentId = null; hideBanner(); renderScenarios(); refreshEditor(); idleLine(); });
   $('#extract').addEventListener('click', extract);

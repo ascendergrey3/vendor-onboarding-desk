@@ -1,4 +1,4 @@
-/* Vendor Onboarding Desk: rules engine (PS-2).
+/* Vendor Desk: rules engine (PS-2).
    Pure functions, no DOM. Runs in the browser (window.VOD) and in Node (require).
    Rules decide; a model never does. Every check returns findings with a severity,
    plain-English detail and risk points. Stage 6 reads all findings and applies R1..R6. */

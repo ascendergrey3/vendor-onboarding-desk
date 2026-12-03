@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vendor Onboarding Desk</title>
+<title>Vendor Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -59,7 +59,7 @@ nav.tabs a[aria-current=page] .count{background:var(--bg);color:var(--ink)}
 .scn .ex{font-size:13px;color:var(--mute)}
 .seg{display:flex;background:var(--panel2);border-radius:10px;padding:3px;gap:3px}
 .seg button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;font-size:15px;padding:0 8px}
-.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .ed{display:grid;gap:12px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
 legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
@@ -93,6 +93,8 @@ textarea.mail{font:15px/1.5 Figtree,system-ui,sans-serif}
 .runhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .runhead h1{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 .runhead .meta{color:var(--mute);font-size:15px}
+.runact{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.btn.big{min-height:52px;padding:0 24px;font-size:17px}
 .line{list-style:none;margin:0;padding:0;position:relative}
 .st{position:relative;padding:0 0 18px 56px;--c:var(--wait)}
 .st::before{content:"";position:absolute;left:19px;top:24px;bottom:-4px;width:10px;background:var(--c);border-radius:0}
@@ -248,10 +250,10 @@ ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
   <div class="wrap">
     <div class="brand">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="14" width="28" height="6" rx="3" fill="currentColor"/><circle cx="8" cy="17" r="6" fill="var(--bg)" stroke="#00874c" stroke-width="4"/><circle cx="26" cy="17" r="6" fill="var(--bg)" stroke="#ffb400" stroke-width="4"/></svg>
-      <span>Vendor Onboarding Desk<small>From submission to approved, pending or rejected</small></span>
+      <span>Vendor Desk<small>Vendor onboarding: submission to approved, pending or rejected</small></span>
     </div>
     <nav class="tabs" aria-label="Views">
-      <a href="#run" data-v="run">Run</a>
+      <a href="#run" data-v="run">Live run</a>
       <a href="#history" data-v="history">History <span class="count" id="histCount">0</span></a>
       <a href="#how" data-v="how">How it decides</a>
     </nav>
@@ -319,7 +321,7 @@ ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
           <p class="meta" id="runMeta">Pick a sample or edit the form, then run.</p>
           <h1 id="runTitle">Kestrel Precision Components Pvt Ltd</h1>
         </div>
-        <p class="meta" id="runTime"></p>
+        <div class="runact"><p class="meta" id="runTime"></p><button type="button" class="btn pri big" id="runBtn2">Run onboarding</button></div>
       </div>
       <ol class="line" id="line"></ol>
     </section>

@@ -1,14 +1,14 @@
-# Demo script: Vendor Onboarding Desk (PS-2)
+# Demo script: Vendor Desk (PS-2)
 
 Five minutes. Keep **Demo pacing** on so each stage can be followed. Before recording, open **History** and click **Clear history** so the dashboard fills up live.
 
 ## 0. Frame it (20 s)
 
-"Before a company pays a vendor, someone checks that the vendor is real, complete and consistent. Today that is manual, and the only audit trail is an inbox. This desk takes a submission and returns **approved**, **pending** or **rejected**, shows its reasoning and drafts the message back to the vendor. **Rules decide; the model only assists.**"
+"Before a company pays a vendor, someone checks that the vendor is real, complete and consistent. Today that is manual, and the only audit trail is an inbox. Vendor Desk takes a submission and returns **approved**, **pending** or **rejected**, shows its reasoning and drafts the message back to the vendor. **Rules decide; the model only assists.**"
 
 ## 1. Happy path: sample 1, Kestrel Precision (40 s)
 
-- Click **1**, then **Run onboarding**. Narrate the stations as they light up: intake, completeness, format and checksums, cross-reference, screening, decision, message.
+- Click **1**, then the big **Run onboarding** button (top right of the live run, or Ctrl/Cmd + Enter). Narrate the stations as they light up: intake, completeness, format and checksums, cross-reference, screening, decision, message.
 - Point out that the GSTIN check character, the PAN inside the GSTIN, the PAN's 4th letter (C for company) and the IFSC are all checked.
 - The bank holder "KESTREL PRECISION COMPONENTS PRIVATE LIMITED" matches "Kestrel Precision Components Pvt Ltd". Name matching ignores legal suffixes.
 - Decision: **approved, risk 0, R6**, vendor ID issued, welcome email drafted. "Draft: nothing is sent." Rule engine time is under a millisecond; the pacing is display only.

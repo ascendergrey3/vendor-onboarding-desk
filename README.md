@@ -1,4 +1,4 @@
-# Vendor Onboarding Desk (PS-2)
+# Vendor Desk (PS-2: vendor onboarding)
 
 Takes a vendor submission (form, JSON or pasted email) and returns **approved**, **pending** or **rejected**, with every finding visible, a decision rule cited and a drafted vendor message. Built to `SPEC.md`.
 
